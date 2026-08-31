@@ -1,16 +1,51 @@
-# React + Vite
+# LearnX - Frontend 🎨
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This is the frontend client for the LearnX personalized AI learning platform. It is a single-page application (SPA) built with React and Vite, featuring a modern, brutalist-inspired monochrome aesthetic.
 
-Currently, two official plugins are available:
+## 🛠️ Technologies Used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Framework:** React 18
+* **Build Tool:** Vite (for fast HMR and optimized builds)
+* **Routing:** React Router v6 (`react-router-dom`)
+* **Styling:** Vanilla CSS (`index.css` & `App.css`) with custom CSS variables (tokens) for theming.
+* **Icons:** `lucide-react`
+* **State Management:** React Context API (`AppContext.jsx`)
 
-## React Compiler
+## 📂 Directory Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+src/
+├── assets/         # Static assets (images, global SVGs)
+├── components/     # Reusable UI components (Navbar, Sidebar)
+├── context/        # Global state (AppContext handles auth, chat, paths)
+├── pages/          # Full-page route components
+│   ├── Assistant.jsx    # The AI Chat interface ("Buddy")
+│   ├── Auth.jsx         # Login / Registration screens
+│   ├── Dashboard.jsx    # User statistics and landing page
+│   ├── LearningPath.jsx # Visualizer for AI-generated JSON roadmaps
+│   ├── Onboarding.jsx   # Multi-step profile setup for new users
+│   └── Profile.jsx      # User details & Memory extraction transparency
+├── App.jsx         # Route declarations and layout wrappers
+├── main.jsx        # React DOM mounting
+└── index.css       # Global design system & animations
+```
 
-## Expanding the Oxlint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. **Install Dependencies:**
+   Make sure you are inside the `frontend/` directory.
+   ```bash
+   npm install
+   ```
+
+2. **Start the Development Server:**
+   ```bash
+   npm run dev
+   ```
+   The application will typically be available at `http://localhost:5173`.
+
+## 🧠 Design Philosophy
+
+The UI is built with a focus on high contrast, readability, and minimalism. It avoids heavy CSS frameworks like Tailwind or Bootstrap in favor of raw CSS, allowing for complete control over micro-animations (like hover states and smooth transitions).
+
+*Note: The frontend expects the Node.js backend to be running on `http://localhost:5000` to function properly.*
